@@ -1,0 +1,196 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-7">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-warning text-dark">
+
+                    <h3 class="mb-0">
+
+                        <i class="bi bi-pencil-square"></i>
+
+                        Edit Student
+
+                    </h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form
+                        action="{{ url_for('edit_student', id=student[0]) }}"
+                        method="POST"
+                        enctype="multipart/form-data">
+
+                        <!-- Current Photo -->
+
+                        <div class="text-center mb-4">
+
+                            {% if student[5] %}
+
+                                <img
+                                    src="{{ url_for('static', filename='uploads/' + student[5]) }}"
+                                    width="140"
+                                    height="140"
+                                    class="rounded-circle border shadow"
+                                    style="object-fit:cover;">
+
+                            {% else %}
+
+                                <img
+                                    src="{{ url_for('static', filename='images/default.png') }}"
+                                    width="140"
+                                    height="140"
+                                    class="rounded-circle border shadow"
+                                    style="object-fit:cover;">
+
+                            {% endif %}
+
+                        </div>
+
+                        <!-- New Photo -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Change Photo
+
+                            </label>
+
+                            <input
+                                type="file"
+                                class="form-control"
+                                name="photo"
+                                accept=".jpg,.jpeg,.png">
+
+                            <div class="form-text">
+
+                                Leave empty if you don't want to change the photo.
+
+                            </div>
+
+                        </div>
+
+                        <!-- Student Name -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Student Name
+
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                name="student_name"
+                                value="{{ student[1] }}"
+                                required>
+
+                        </div>
+
+                        <!-- Roll Number -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Roll Number
+
+                            </label>
+
+                            <input
+                                type="number"
+                                class="form-control"
+                                name="roll_number"
+                                value="{{ student[2] }}"
+                                required>
+
+                        </div>
+
+                        <!-- Course -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Course
+
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                name="course"
+                                value="{{ student[3] }}"
+                                required>
+
+                        </div>
+
+                        <!-- Marks -->
+
+                        <div class="mb-4">
+
+                            <label class="form-label">
+
+                                Marks
+
+                            </label>
+
+                            <input
+                                type="number"
+                                class="form-control"
+                                name="marks"
+                                value="{{ student[4] }}"
+                                min="0"
+                                max="100"
+                                required>
+
+                        </div>
+
+                        <div class="d-grid gap-2">
+
+                            <button
+                                class="btn btn-warning btn-lg"
+                                type="submit">
+
+                                <i class="bi bi-check-circle-fill"></i>
+
+                                Update Student
+
+                            </button>
+
+                            <a
+                                href="{{ url_for('view_students') }}"
+                                class="btn btn-secondary">
+
+                                Cancel
+
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+

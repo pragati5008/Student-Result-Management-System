@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Student Report</title>
+
+    <style>
+
+        body{
+
+            font-family:Arial,sans-serif;
+
+            margin:30px;
+
+        }
+
+        h2{
+
+            text-align:center;
+
+            margin-bottom:25px;
+
+        }
+
+        table{
+
+            width:100%;
+
+            border-collapse:collapse;
+
+        }
+
+        th,td{
+
+            border:1px solid black;
+
+            padding:10px;
+
+            text-align:center;
+
+        }
+
+        th{
+
+            background:#f2f2f2;
+
+        }
+
+        img{
+
+            width:50px;
+
+            height:50px;
+
+            border-radius:50%;
+
+            object-fit:cover;
+
+        }
+
+        @media print{
+
+            button{
+
+                display:none;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<button onclick="window.print()">
+
+    Print
+
+</button>
+
+<h2>
+
+Student Management Report
+
+</h2>
+
+<table>
+
+<tr>
+
+<th>ID</th>
+
+<th>Photo</th>
+
+<th>Name</th>
+
+<th>Roll No</th>
+
+<th>Course</th>
+
+<th>Marks</th>
+
+</tr>
+
+{% for student in students %}
+
+<tr>
+
+<td>
+
+{{ student[0] }}
+
+</td>
+
+<td>
+
+{% if student[5] %}
+
+<img src="{{ url_for('static', filename='uploads/' + student[5]) }}">
+
+{% else %}
+
+No Photo
+
+{% endif %}
+
+</td>
+
+<td>
+
+{{ student[1] }}
+
+</td>
+
+<td>
+
+{{ student[2] }}
+
+</td>
+
+<td>
+
+{{ student[3] }}
+
+</td>
+
+<td>
+
+{{ student[4] }}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<script>
+
+window.onload=function(){
+
+window.print();
+
+}
+
+</script>
+
+</body>
+
+</html>
+
