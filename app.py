@@ -29,6 +29,71 @@ import sqlite3
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
+app.secret_key = "my_secret_key"
+
+
+def initialize_database():
+
+    conn = sqlite3.connect("students.db")
+    cursor = conn.cursor()
+
+    # -------------------------
+    # Students Table
+    # -------------------------
+
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS students(
+
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+        student_name TEXT NOT NULL,
+
+        roll_number INTEGER UNIQUE,
+
+        course TEXT,
+
+        marks INTEGER,
+
+        photo TEXT
+
+    )
+    """)
+
+    # -------------------------
+    # Users Table
+    # -------------------------
+
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS users(
+
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+        username TEXT UNIQUE NOT NULL,
+
+        password TEXT NOT NULL
+
+    )
+    """)
+
+    # -------------------------
+    # Default Admin
+    # -------------------------
+
+    cursor.execute("""
+    INSERT OR IGNORE INTO users
+    (username, password)
+    VALUES (?, ?)
+    """,
+    (
+        "admin",
+        generate_password_hash("admin123")
+    ))
+
+    conn.commit()
+    conn.close()
+
+
+initialize_database()
  
 
 def login_required(func):
@@ -45,8 +110,7 @@ def login_required(func):
         return func(*args, **kwargs)
 
     return wrapper
-app.secret_key = "my_secret_key"
-
+ 
 @app.route("/")
 @login_required
 def home():
